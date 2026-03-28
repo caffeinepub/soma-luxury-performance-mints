@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* SOMA Luxury Design Tokens - Light Mode */
+    --radius: 0;
+    
+    /* Backgrounds */
+    --background: 0.97 0.01 85; /* Off-white #f8f6f3 */
+    --foreground: 0.10 0 0; /* Matte black #1a1a1a */
+    --card: 0.99 0.005 85; /* Slightly lighter off-white */
+    --card-foreground: 0.10 0 0;
+    
+    /* Primary - Matte Black */
+    --primary: 0.10 0 0; /* #1a1a1a */
+    --primary-foreground: 0.97 0.01 85; /* Off-white text on black */
+    
+    /* Secondary - Metallic Silver */
+    --secondary: 0.78 0 0; /* #c0c0c0 */
+    --secondary-foreground: 0.10 0 0;
+    
+    /* Accent - Muted Emerald */
+    --accent: 0.38 0.06 166; /* #2d5f4f */
+    --accent-foreground: 0.97 0.01 85;
+    
+    /* Muted - Light silver-gray */
+    --muted: 0.92 0.005 85;
+    --muted-foreground: 0.45 0 0;
+    
+    /* Borders & Inputs */
+    --border: 0.85 0.005 85;
+    --input: 0.85 0.005 85;
+    --ring: 0.38 0.06 166; /* Emerald ring */
+    
+    /* Destructive */
+    --destructive: 0.55 0.22 29;
+    --destructive-foreground: 0.97 0.01 85;
+    
+    /* Popover */
+    --popover: 0.99 0.005 85;
+    --popover-foreground: 0.10 0 0;
+    
+    /* Custom SOMA tokens */
+    --charcoal: 0.04 0 0; /* Deep charcoal #0a0a0a */
+    --gold: 0.73 0.08 65; /* Saffron gold #d4a574 */
+    --emerald: 0.38 0.06 166; /* Muted emerald #2d5f4f */
+    --silver: 0.78 0 0; /* Metallic silver #c0c0c0 */
+  }
+
+  .dark {
+    /* SOMA Luxury Design Tokens - Dark Mode */
+    --background: 0.04 0 0; /* Deep charcoal #0a0a0a */
+    --foreground: 0.97 0.01 85; /* Off-white */
+    --card: 0.10 0 0; /* Matte black */
+    --card-foreground: 0.97 0.01 85;
+    
+    /* Primary - Off-white on dark */
+    --primary: 0.97 0.01 85;
+    --primary-foreground: 0.10 0 0;
+    
+    /* Secondary - Metallic Silver (darker) */
+    --secondary: 0.65 0 0;
+    --secondary-foreground: 0.10 0 0;
+    
+    /* Accent - Muted Emerald (brighter in dark) */
+    --accent: 0.45 0.08 166;
+    --accent-foreground: 0.97 0.01 85;
+    
+    /* Muted */
+    --muted: 0.15 0 0;
+    --muted-foreground: 0.65 0 0;
+    
+    /* Borders & Inputs */
+    --border: 0.20 0 0;
+    --input: 0.20 0 0;
+    --ring: 0.45 0.08 166;
+    
+    /* Destructive */
+    --destructive: 0.65 0.20 29;
+    --destructive-foreground: 0.10 0 0;
+    
+    /* Popover */
+    --popover: 0.10 0 0;
+    --popover-foreground: 0.97 0.01 85;
+    
+    /* Custom SOMA tokens */
+    --charcoal: 0.04 0 0;
+    --gold: 0.73 0.08 65;
+    --emerald: 0.45 0.08 166;
+    --silver: 0.78 0 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+  }
+  
+  .font-display {
+    font-family: 'Cormorant Garamond', serif;
+  }
+  
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Smooth scroll behavior */
+@layer utilities {
+  .scroll-smooth {
+    scroll-behavior: smooth;
+  }
+  
+  /* Grain texture overlay */
+  .grain {
+    position: relative;
+  }
+  
+  .grain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  /* Floating animation */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+}

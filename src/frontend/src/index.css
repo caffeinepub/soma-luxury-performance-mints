@@ -1,0 +1,213 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Satoshi:wght@300;400;500;700&display=swap");
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/assets/fonts/Satoshi.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* OmniLayer Dark Theme Tokens */
+    /* Page background: near-black charcoal #0B0D12 */
+    --background: 0.09 0.01 265;
+    /* off-white #F2F4FF */
+    --foreground: 0.96 0.015 265;
+    /* card: slightly lighter charcoal #121521 */
+    --card: 0.11 0.015 265;
+    --card-foreground: 0.96 0.015 265;
+
+    /* Primary: electric periwinkle #5B6CFF */
+    --primary: 0.55 0.18 268;
+    --primary-foreground: 0.99 0.005 265;
+
+    /* Secondary: section panel #161A26 */
+    --secondary: 0.13 0.018 265;
+    --secondary-foreground: 0.96 0.015 265;
+
+    /* Muted: cool gray #A7ADBB */
+    --muted: 0.13 0.018 265;
+    --muted-foreground: 0.68 0.015 265;
+
+    /* Accent: violet glow #7C4DFF */
+    --accent: 0.5 0.22 280;
+    --accent-foreground: 0.99 0.005 265;
+
+    /* Borders: dark slate #242A3A */
+    --border: 0.22 0.02 265;
+    --input: 0.22 0.02 265;
+    --ring: 0.55 0.18 268;
+
+    /* Destructive */
+    --destructive: 0.55 0.22 29;
+    --destructive-foreground: 0.99 0.005 265;
+
+    /* Popover */
+    --popover: 0.11 0.015 265;
+    --popover-foreground: 0.96 0.015 265;
+
+    /* Custom OmniLayer tokens */
+    --blue-glow: 0.55 0.18 268;
+    --violet-glow: 0.5 0.22 280;
+    --surface: 0.11 0.015 265;
+    --surface-elevated: 0.14 0.018 265;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Satoshi", "Inter", sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 700;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+
+  .font-body {
+    font-family: "Satoshi", "Inter", sans-serif;
+  }
+
+  /* Animate float */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px) rotate(-2deg);
+    }
+    50% {
+      transform: translateY(-18px) rotate(2deg);
+    }
+  }
+
+  /* Shimmer animation for demo placeholder */
+  .animate-shimmer {
+    animation: shimmer 2.5s linear infinite;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      oklch(var(--blue-glow) / 0.08) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  /* Glow pulse */
+  .animate-glow-pulse {
+    animation: glowPulse 3s ease-in-out infinite;
+  }
+
+  @keyframes glowPulse {
+    0%,
+    100% {
+      box-shadow: 0 0 30px oklch(var(--blue-glow) / 0.3), 0 0 80px
+        oklch(var(--violet-glow) / 0.15);
+    }
+    50% {
+      box-shadow: 0 0 60px oklch(var(--blue-glow) / 0.5), 0 0 120px
+        oklch(var(--violet-glow) / 0.25);
+    }
+  }
+
+  /* Orbit ring animation */
+  .animate-orbit {
+    animation: orbit 8s linear infinite;
+  }
+
+  .animate-orbit-reverse {
+    animation: orbit 12s linear infinite reverse;
+  }
+
+  @keyframes orbit {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Fade in up animation for scroll reveals */
+  .animate-fade-in-up {
+    animation: fadeInUp 0.7s ease-out forwards;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .section-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  }
+
+  .section-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--blue-glow)),
+      oklch(var(--violet-glow))
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Neon border */
+  .neon-border {
+    border: 1px solid oklch(var(--blue-glow) / 0.4);
+    box-shadow: 0 0 20px oklch(var(--blue-glow) / 0.1), inset 0 0 20px
+      oklch(var(--blue-glow) / 0.03);
+  }
+}
